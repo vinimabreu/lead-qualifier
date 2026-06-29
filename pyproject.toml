@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lead-qualifier"
+version = "0.1.0"
+description = "LLM + rules layer that qualifies scraped leads, scores them 0-100, and measures the qualifier with a precision/recall/f1 eval harness."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vinicius Pereira" }]
+keywords = [
+    "lead-qualification",
+    "lead-scoring",
+    "llm",
+    "scraping",
+    "data-pipeline",
+    "evaluation",
+    "precision-recall",
+    "reliability",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Filters",
+    "Typing :: Typed",
+]
+# Zero runtime dependencies. The core runs on the standard library alone, and
+# the LLM is injected as a plain Callable, so no provider SDK is ever imported.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/vinimabreu/lead-qualifier"
+Source = "https://github.com/vinimabreu/lead-qualifier"
+
+[project.scripts]
+lead-qualifier = "lead_qualifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lead_qualifier = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

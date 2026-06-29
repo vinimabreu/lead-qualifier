@@ -1,0 +1,9 @@
+{
+  "name": "cosmetic-dentistry",
+  "description": "Practices and pages that actually offer cosmetic dentistry (veneers, implants, smile makeovers), not product listings or articles that merely mention the words.",
+  "include_keywords": ["veneers", "cosmetic", "dentist", "implant", "smile"],
+  "exclude_keywords": ["toothpaste", "amazon", "wikipedia", "job", "vacancy"],
+  "text_fields": ["title", "snippet"],
+  "required_fields": ["url"],
+  "threshold": 50
+}
