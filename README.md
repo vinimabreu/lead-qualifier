@@ -11,6 +11,8 @@ A scraper hands you everything that matched a search. The business question is n
 
 > Zero runtime dependencies. The whole core runs on the Python standard library. The LLM is injected as a plain `Callable[[str], str]`, so the package never imports any provider SDK.
 
+![Each scraped lead is scored against include and exclude criteria; a single excluded term hard-drops a page that a naive keyword filter would keep, and the qualifier is then measured against a labeled set with precision, recall, f1, and accuracy.](assets/lead-qualifier.gif)
+
 ---
 
 ## How it works
